@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mila. — Estudio de Identidad Visual por Camila Alarcón</title>
+<meta name="description" content="mila. por Camila Alarcón: diseño de identidades visuales, packaging, dirección de arte y sistemas editoriales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#FCF8FB;
+  --superficie:#F6F3F5;
+  --superficie-2:#F0EDEF;
+  --blanco:#FFFFFF;
+  --borde:#E2BEBF;
+  --carmesi:#B51439;
+  --carmesi-hover:#920E2D;
+  --texto:#1B1B1D;
+  --gris:#5A4041;
+  --serif:'Newsreader',Georgia,serif;
+  --sans:'Hanken Grotesk',system-ui,sans-serif;
+  --radio:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fondo);color:var(--texto);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--carmesi);outline-offset:3px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:72px 0}
+h1,h2{font-family:var(--serif);color:var(--texto);font-weight:500;line-height:1.08;letter-spacing:-.02em}
+h1{font-size:clamp(2.35rem,5.2vw,3.65rem)}
+h2{font-size:clamp(1.9rem,4vw,2.65rem)}
+h3{font-family:var(--sans);font-weight:700;font-size:clamp(1.2rem,2.2vw,1.45rem);color:var(--texto)}
+.etiqueta{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--carmesi);display:block}
+.pildora{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#FFDADB;color:var(--carmesi);border-radius:999px;
+  padding:6px 14px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+}
+.punto{width:7px;height:7px;border-radius:50%;background:var(--carmesi);display:inline-block}
+
+/* BOTONES: uno principal relleno por sección; secundarios con borde */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:12px 26px;border-radius:999px;
+  font-family:var(--sans);font-size:1rem;font-weight:700;text-decoration:none;text-align:center;
+  background:var(--carmesi);color:var(--blanco);border:2px solid var(--carmesi);
+  cursor:pointer;transition:background .15s,transform .15s;
+}
+.btn:hover{background:var(--carmesi-hover);border-color:var(--carmesi-hover);transform:translateY(-1px)}
+.btn-sec{background:transparent;color:var(--carmesi);border:1.5px solid var(--carmesi)}
+.btn-sec:hover{background:#FFDADB}
+
+/* HEADER */
+.header{
+  position:sticky;top:0;z-index:30;
+  background:rgba(252,248,251,.95);backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(226,190,191,.55);
+}
+.header-inner{
+  max-width:1180px;margin:0 auto;padding:12px 24px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;
+}
+.marca{display:flex;align-items:baseline;gap:10px;text-decoration:none}
+.marca strong{font-family:var(--serif);font-size:2rem;font-weight:600;color:var(--texto)}
+.marca span{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px}
+.nav-links a{text-decoration:none;font-weight:600;font-size:.9375rem;padding:8px 4px;color:var(--gris)}
+.nav-links a:hover{color:var(--carmesi)}
+.header-cta{display:flex;align-items:center;gap:14px}
+.disp-tag{font-size:.75rem;font-weight:700;color:var(--gris)}
+
+/* HERO */
+#inicio{padding-top:56px;padding-bottom:64px}
+.hero-box{max-width:860px}
+.hero-box .pildora{margin-bottom:22px}
+.hero-box p.lead{font-size:1.1875rem;color:var(--gris);margin:20px 0 30px;max-width:56ch}
+.hero-acciones{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:48px}
+
+.metricas-4{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+  background:var(--blanco);border:1px solid rgba(226,190,191,.6);border-radius:var(--radio);
+  padding:28px;
+}
+.metrica strong{display:block;font-size:1.75rem;font-weight:700;color:var(--texto)}
+.metrica span{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin-top:4px}
+
+/* PROYECTOS DESTACADOS */
+.cabecera{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:36px}
+.cabecera p.desc{max-width:46ch;color:var(--gris)}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+
+.card{
+  background:var(--blanco);border:1px solid rgba(226,190,191,.6);border-radius:var(--radio);
+  overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(90,64,65,.08)}
+.card-img{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--superficie)}
+.card-body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-meta{display:flex;justify-content:space-between;font-size:.75rem;font-weight:700;color:var(--gris)}
+.card-body p{color:var(--gris)}
+.tags-fila{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tags-fila span{background:var(--superficie);padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:600;color:var(--gris)}
+.card-pie{margin-top:auto;padding-top:14px;border-top:1px solid var(--superficie-2);display:flex;justify-content:space-between;align-items:center}
+.ver-caso{color:var(--carmesi);font-weight:700;font-size:.875rem;text-decoration:none}
+.ver-caso:hover{text-decoration:underline}
+
+/* MÉTODO 4 ETAPAS + CITA */
+#servicios{background:var(--superficie);border-top:1px solid rgba(226,190,191,.5);border-bottom:1px solid rgba(226,190,191,.5)}
+.etapa-card{background:var(--blanco);border:1px solid rgba(226,190,191,.6);border-radius:var(--radio);padding:24px;display:grid;gap:8px}
+.etapa-num{font-size:1.5rem;font-weight:700;color:var(--carmesi)}
+.etapa-card p{color:var(--gris);font-size:.9375rem}
+
+.cita-camila{
+  margin-top:36px;background:var(--blanco);border:1px solid rgba(226,190,191,.6);
+  border-radius:var(--radio);padding:28px;display:flex;align-items:center;gap:24px;
+}
+.cita-camila img{width:80px;height:80px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.cita-camila blockquote{font-family:var(--serif);font-size:1.25rem;color:var(--texto);margin:8px 0}
+.cita-camila small{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+
+/* PORTAFOLIO & FILTROS */
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.filtro-btn{
+  min-height:42px;padding:8px 16px;border-radius:999px;
+  border:1px solid rgba(226,190,191,.8);background:var(--blanco);color:var(--gris);
+  font-family:var(--sans);font-size:.875rem;font-weight:600;cursor:pointer;
+}
+.filtro-btn[aria-pressed="true"],.filtro-btn:hover{background:var(--carmesi);color:var(--blanco);border-color:var(--carmesi)}
+
+.distribucion{
+  margin-top:44px;background:var(--superficie);border:1px solid rgba(226,190,191,.6);
+  border-radius:var(--radio);padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;
+}
+.barra-item{margin-bottom:14px}
+.barra-top{display:flex;justify-content:space-between;font-size:.875rem;font-weight:600;margin-bottom:6px}
+.barra-track{height:8px;background:var(--blanco);border-radius:999px;overflow:hidden}
+.barra-track span{display:block;height:100%;background:var(--carmesi)}
+
+.testimonios-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.testimonio{background:var(--blanco);border:1px solid rgba(226,190,191,.6);border-radius:var(--radio);padding:24px;display:flex;flex-direction:column;gap:14px}
+.testimonio p{color:var(--gris);font-size:.9375rem}
+.autor{margin-top:auto;display:flex;align-items:center;gap:12px}
+.inicial{width:40px;height:40px;border-radius:50%;background:#FFDADB;color:var(--carmesi);display:grid;place-items:center;font-weight:700;flex-shrink:0}
+
+.banner-cta{
+  margin-top:48px;background:var(--blanco);border:1px solid rgba(226,190,191,.7);
+  border-radius:22px;padding:40px 32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;
+}
+.banner-cta p{color:var(--gris);max-width:48ch;margin-top:8px}
+.banner-cta .acciones{display:flex;flex-wrap:wrap;gap:12px}
+
+/* CONTACTO Y FORMSPREE */
+#contacto{background:var(--superficie);border-top:1px solid rgba(226,190,191,.5)}
+.contacto-grid{display:grid;grid-template-columns:.95fr 1.15fr;gap:36px;align-items:start;margin-top:32px}
+.panel{background:var(--blanco);border:1px solid rgba(226,190,191,.6);border-radius:var(--radio);padding:24px;margin-bottom:18px}
+.panel h3{margin-bottom:8px}
+.panel p{color:var(--gris);font-size:.9375rem;margin-bottom:14px}
+.params{list-style:none;display:grid;gap:8px;font-size:.9375rem;color:var(--gris)}
+
+.faq details{background:var(--blanco);border:1px solid rgba(226,190,191,.6);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.faq summary::after{content:"▾";color:var(--carmesi)}
+.faq p{margin-top:8px;color:var(--gris);font-size:.9375rem}
+
+form.mila-form{background:var(--blanco);border:1px solid rgba(226,190,191,.7);border-radius:20px;padding:30px;display:grid;gap:18px}
+.form-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.campo label{display:block;font-size:.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;color:var(--gris)}
+.campo input,.campo select,.campo textarea{
+  width:100%;min-height:48px;padding:12px 14px;border-radius:10px;
+  border:1px solid var(--borde);background:var(--fondo);font:400 1rem var(--sans);color:var(--texto);
+}
+.campo textarea{min-height:110px;resize:vertical}
+form.mila-form .btn{width:100%}
+
+footer{background:var(--blanco);border-top:1px solid rgba(226,190,191,.5);padding:48px 0 28px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;margin-bottom:28px}
+.footer-grid ul{list-style:none;display:grid;gap:8px;font-size:.9375rem;color:var(--gris)}
+.footer-grid a{text-decoration:none}
+.footer-grid a:hover{color:var(--carmesi);text-decoration:underline}
+.footer-base{padding-top:18px;border-top:1px solid var(--superficie-2);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.875rem;color:var(--gris)}
+
+@media(max-width:920px){
+  .metricas-4,.grid-4,.testimonios-3,.distribucion,.contacto-grid,.footer-grid{grid-template-columns:1fr 1fr}
+  .distribucion,.contacto-grid,.footer-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  section{padding:48px 0}
+  .grid-2,.grid-3,.grid-4,.metricas-4,.testimonios-3,.form-2{grid-template-columns:1fr}
+  .cita-camila{flex-direction:column;align-items:flex-start}
+  .hero-acciones .btn,.banner-cta .btn{width:100%}
+  form.mila-form{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a class="marca" href="#inicio">
+      <strong>mila.</strong>
+      <span>Estudio</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#portafolio">Portafolio</a>
+      <a href="#servicios">Servicios &amp; Tarifas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="header-cta">
+      <span class="disp-tag"><span class="punto"></span> Disponible Q2/Q3</span>
+      <a class="btn btn-sec" href="#contacto" style="min-height:42px;padding:8px 18px">Hablemos / Cotizar</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ INICIO ============ -->
+<section id="inicio">
+  <div class="wrap">
+    <div class="hero-box">
+      <span class="pildora"><span class="punto"></span> Disponible Mayo — Junio</span>
+      <h1>Diseño de identidades visuales que dotan de alma, voz y distinción a marcas contemporáneas.</h1>
+      <p class="lead">Construyo marcas memorables que perduran y conectan en el plano cultural y comercial.</p>
+      <div class="hero-acciones">
+        <a class="btn" href="#contacto">Pedir cotización</a>
+        <a class="btn btn-sec" href="#portafolio">Explorar portafolio</a>
+      </div>
+    </div>
+
+    <div class="metricas-4">
+      <div class="metrica"><strong>5+</strong><span>Años de experiencia</span></div>
+      <div class="metrica"><strong>40+</strong><span>Identidades creadas</span></div>
+      <div class="metrica"><strong>4</strong><span>Países activos</span></div>
+      <div class="metrica"><strong>100%</strong><span>Compromiso entrega</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROYECTOS DESTACADOS ============ -->
+<section aria-labelledby="titulo-destacados">
+  <div class="wrap">
+    <div class="cabecera">
+      <div>
+        <span class="etiqueta">Selección curada</span>
+        <h2 id="titulo-destacados">Proyectos Destacados</h2>
+      </div>
+      <p class="desc">Casos de estudio enfocados en arquitectura de marca, sistemas tipográficos impecables y envases con impacto sensorial.</p>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <img class="card-img" src="img/aura-botanical.webp" alt="Packaging consciente para Aura Botanical" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span>Cosmética &amp; Bio</span><span>2024</span></div>
+          <h3>Aura Botanical</h3>
+          <p>Cosmética botánica y packaging consciente para el cuidado de la piel.</p>
+          <div class="tags-fila"><span>Estrategia</span><span>Packaging</span><span>Dirección de arte</span></div>
+          <div class="card-pie">
+            <a class="ver-caso" href="#portafolio">Ver caso →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="card-img" src="img/studio-kroma.webp" alt="Identidad visual y papelería para Studio Kroma" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span>Arquitectura</span><span>2024</span></div>
+          <h3>Studio Kroma</h3>
+          <p>Identidad visual y lenguaje espacial para estudio de arquitectura.</p>
+          <div class="tags-fila"><span>Sistema visual</span><span>Web minimal</span></div>
+          <div class="card-pie">
+            <a class="ver-caso" href="#portafolio">Ver caso →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="card-img" src="img/move-coffee.webp" alt="Packaging de café para Möve Specialty Coffee" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span>Gastronomía &amp; Retail</span><span>2023</span></div>
+          <h3>Möve Specialty Coffee</h3>
+          <p>Identidad visual y packaging para tostaduría de especialidad.</p>
+          <div class="tags-fila"><span>Branding</span><span>Retail experience</span></div>
+          <div class="card-pie">
+            <a class="ver-caso" href="#portafolio">Ver caso →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="card-img" src="img/kite-financial.webp" alt="Identidad digital para Kite Financial" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span>Fintech &amp; Tech</span><span>2023</span></div>
+          <h3>Kite Financial</h3>
+          <p>Plataforma financiera para nómadas digitales y creadores independientes.</p>
+          <div class="tags-fila"><span>Design system</span><span>Identidad digital</span><span>Iconografía</span></div>
+          <div class="card-pie">
+            <a class="ver-caso" href="#portafolio">Ver caso →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div style="text-align:center;margin-top:32px">
+      <a class="btn btn-sec" href="#portafolio">Ver archivo completo de proyectos (6)</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS & MÉTODO ============ -->
+<section id="servicios">
+  <div class="wrap">
+    <div class="cabecera">
+      <div>
+        <span class="etiqueta">Filosofía &amp; método</span>
+        <h2>Un método claro en 4 etapas</h2>
+      </div>
+      <p class="desc">Sistemas visuales integrales con rigor estratégico, entrega en 4 a 6 semanas.</p>
+    </div>
+
+    <div class="grid-4">
+      <article class="etapa-card">
+        <span class="etapa-num">01</span>
+        <h3>Diagnóstico</h3>
+        <p>Inmersión en tu sector, competidores y territorio conceptual.</p>
+      </article>
+      <article class="etapa-card">
+        <span class="etapa-num">02</span>
+        <h3>Concepto</h3>
+        <p>2 rutas creativas con aplicaciones reales en papelería y digital.</p>
+      </article>
+      <article class="etapa-card">
+        <span class="etapa-num">03</span>
+        <h3>Despliegue</h3>
+        <p>Identidad integral, paletas cromáticas, tipografía y patrones.</p>
+      </article>
+      <article class="etapa-card">
+        <span class="etapa-num">04</span>
+        <h3>Entrega</h3>
+        <p>Manual de marca Figma/PDF y activos en alta resolución.</p>
+      </article>
+    </div>
+
+    <article class="cita-camila">
+      <img src="img/camila-retrato.webp" alt="Camila Alarcón, directora creativa" loading="lazy">
+      <div>
+        <span class="etiqueta">Camila Alarcón · Directora creativa • Santiago &amp; Global</span>
+        <blockquote>“Trabajar con Camila transformó nuestra percepción en la industria. Agudeza tipográfica y rigor estratégico impecables.”</blockquote>
+        <small>— Rodrigo Menéndez, Kroma Arquitectura</small>
+      </div>
+    </article>
+
+    <div class="distribucion">
+      <div>
+        <span class="etiqueta">Tarifas de referencia</span>
+        <h3 style="font-family:var(--serif);font-size:1.75rem;margin:6px 0 12px">¿Tienes un proyecto en mente?</h3>
+        <p style="color:var(--gris);margin-bottom:14px">Presupuesto formal en 24h · Pagos en 2–3 cuotas · Facturación CLP / USD · 4 a 6 semanas de entrega.</p>
+        <a class="btn" href="#contacto">Cotizar ahora →</a>
+      </div>
+      <div class="grid-2" style="gap:12px">
+        <div class="etapa-card"><strong>Identidad</strong><span style="color:var(--carmesi);font-weight:700">Desde $1,500</span></div>
+        <div class="etapa-card"><strong>Rediseño</strong><span style="color:var(--carmesi);font-weight:700">Desde $1,100</span></div>
+        <div class="etapa-card"><strong>Packaging</strong><span style="color:var(--carmesi);font-weight:700">Desde $950</span></div>
+        <div class="etapa-card"><strong>Agencias</strong><span style="color:var(--carmesi);font-weight:700">Por sprint</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORTAFOLIO ============ -->
+<section id="portafolio">
+  <div class="wrap">
+    <div style="max-width:760px;margin-bottom:28px">
+      <span class="etiqueta">Portafolio &amp; casos seleccionados / 2022 — 2024</span>
+      <h2 style="margin:10px 0 14px">Diseño con voz propia, carácter estético y propósito tangible.</h2>
+      <p style="color:var(--gris)">Una selección de identidades visuales, sistemas gráficos y dirección de arte construidos con meticulosidad y solidez conceptual. 100% Hecho a medida • América Latina &amp; Europa.</p>
+    </div>
+
+    <div class="filtros" role="group" aria-label="Filtrar casos de estudio">
+      <button class="filtro-btn" type="button" data-cat="todos" aria-pressed="true">Todos (6)</button>
+      <button class="filtro-btn" type="button" data-cat="identidad" aria-pressed="false">Identidad Visual</button>
+      <button class="filtro-btn" type="button" data-cat="packaging" aria-pressed="false">Packaging &amp; Etiquetas</button>
+      <button class="filtro-btn" type="button" data-cat="editorial" aria-pressed="false">Dirección de Arte &amp; Editorial</button>
+    </div>
+
+    <div class="grid-2" id="grid-portafolio">
+      <article class="card" data-cat="packaging">
+        <img class="card-img" src="img/savia-organica.webp" alt="Envases compostables de Savia Orgánica" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span>Identidad visual · Packaging</span><span>2024</span></div>
+          <h3>Savia Orgánica</h3>
+          <p>Identidad de marca integral, envases compostables y dirección de arte fotográfica para firma de infusiones medicinales nativas.</p>
+          <div class="card-pie"><span class="etiqueta">Santiago, Chile</span><a class="ver-caso" href="#contacto">Consultar similar →</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="identidad">
+        <img class="card-img" src="img/nordic-nomad.webp" alt="Señalética y kit de bienvenida Nordic Nomad" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span>Identidad visual · Espacial</span><span>2023</span></div>
+          <h3>Nordic Nomad Spaces</h3>
+          <p>Plataforma de marca modular, sistema de señalética arquitectónica y kit de bienvenida experiencial para residencias en Copenhague.</p>
+          <div class="card-pie"><span class="etiqueta">Copenhague • Oslo</span><a class="ver-caso" href="#contacto">Consultar similar →</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="packaging">
+        <img class="card-img" src="img/verve-spirits.webp" alt="Botella serigrafiada de Verve Spirits Atelier" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span>Packaging de lujo · Craft</span><span>2024</span></div>
+          <h3>Verve Spirits Atelier</h3>
+          <p>Botella de vidrio reciclado serigrafiada con tintas cerámicas, monograma caligráfico y universo gráfico impreso de edición limitada.</p>
+          <div class="card-pie"><span class="etiqueta">Mendoza, Argentina</span><a class="ver-caso" href="#contacto">Consultar similar →</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="identidad">
+        <img class="card-img" src="img/lumina-health.webp" alt="Identidad visual de Lumina Health Network" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span>Identidad visual · Healthtech</span><span>2023</span></div>
+          <h3>Lumina Health Network</h3>
+          <p>Transformación de la identidad visual de una plataforma preventiva priorizando calidez humana, accesibilidad WCAG y rigor médico.</p>
+          <div class="card-pie"><span class="etiqueta">Ciudad de México</span><a class="ver-caso" href="#contacto">Consultar similar →</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="editorial">
+        <img class="card-img" src="img/casa-brisa.webp" alt="Papelería corporativa de Casa Brisa Hotel Costero" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span>Identidad visual · Papelería</span><span>2024</span></div>
+          <h3>Casa Brisa Hotel Costero</h3>
+          <p>Universo gráfico sensorial, papelería corporativa con gofrados ciegos y manual de aplicaciones para refugio costero en Zapallar.</p>
+          <div class="card-pie"><span class="etiqueta">Zapallar, Chile</span><a class="ver-caso" href="#contacto">Consultar similar →</a></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="editorial">
+        <img class="card-img" src="img/vertice-magazine.webp" alt="Diseño editorial de Revista Semestral Vértice" loading="lazy">
+        <div class="card-body">
+          <div class="card-meta"><span>Diseño editorial · Revista semestral</span><span>2023</span></div>
+          <h3>Revista Semestral Vértice</h3>
+          <p>Arquitectura de retícula tipográfica, curaduría de papel Munken Print y dirección de arte fotográfica para publicación cultural.</p>
+          <div class="card-pie"><span class="etiqueta">Barcelona • Madrid</span><a class="ver-caso" href="#contacto">Consultar similar →</a></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="distribucion">
+      <div>
+        <span class="etiqueta">Distribución de proyectos (42+ casos)</span>
+        <h3 style="font-family:var(--serif);font-size:1.75rem;margin:6px 0">De la investigación táctica al diseño memorable.</h3>
+        <p style="color:var(--gris)">Assets vectoriales · Brandbooks 50+ páginas · 2022–2024.</p>
+      </div>
+      <div>
+        <div class="barra-item"><div class="barra-top"><span>Identidad Visual</span><span>55%</span></div><div class="barra-track"><span style="width:55%"></span></div></div>
+        <div class="barra-item"><div class="barra-top"><span>Packaging &amp; Cajas</span><span>25%</span></div><div class="barra-track"><span style="width:25%"></span></div></div>
+        <div class="barra-item" style="margin-bottom:0"><div class="barra-top"><span>Dirección Editorial</span><span>20%</span></div><div class="barra-track"><span style="width:20%"></span></div></div>
+      </div>
+    </div>
+
+    <div class="testimonios-3">
+      <article class="testimonio">
+        <p>“Camila transformó la percepción de nuestra marca de té. El packaging en anaquel genera ventas orgánicas inmediatas.”</p>
+        <div class="autor"><span class="inicial">SO</span><div><strong>Sofía Oyarzún</strong><br><small style="color:var(--gris)">Savia Orgánica</small></div></div>
+      </article>
+      <article class="testimonio">
+        <p>“El rigor tipográfico y la sensibilidad para traducir conceptos arquitectónicos a papelería y señalética es incomparable.”</p>
+        <div class="autor"><span class="inicial">MR</span><div><strong>Matías Rivas</strong><br><small style="color:var(--gris)">Estudio Andes</small></div></div>
+      </article>
+      <article class="testimonio">
+        <p>“Entregables impecables. Diseñó la botella de Verve y coordinó con la imprenta para que el foil fuera perfecto.”</p>
+        <div class="autor"><span class="inicial">FL</span><div><strong>Federico Larraín</strong><br><small style="color:var(--gris)">Verve Gin</small></div></div>
+      </article>
+    </div>
+
+    <div class="banner-cta">
+      <div>
+        <span class="etiqueta">Agenda abierta 2024</span>
+        <h2>¿Tu marca necesita un nuevo rumbo visual?</h2>
+        <p>Analicemos tus objetivos comerciales y creemos juntos un sistema gráfico sofisticado.</p>
+      </div>
+      <div class="acciones">
+        <a class="btn" href="#contacto">Iniciar Consulta o Brief →</a>
+        <a class="btn btn-sec" href="https://wa.me/56987654321" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO Y FORMSPREE ============ -->
+<section id="contacto">
+  <div class="wrap">
+    <span class="etiqueta">Contacto &amp; cotizaciones</span>
+    <h2 style="margin:8px 0 12px">Iniciemos una conversación.</h2>
+    <p style="color:var(--gris);max-width:58ch">Ya sea que representes a una agencia buscando apoyo especializado o seas un emprendedor listo para lanzar su identidad visual, me encantaría escucharte.</p>
+
+    <div class="contacto-grid">
+      <div>
+        <div class="panel">
+          <span class="etiqueta">Canal directo · En línea</span>
+          <h3>WhatsApp Business</h3>
+          <p>¿Requieres agilidad o prefieres un intercambio conversacional previo? Respuesta inmediata en horario laboral: <strong>+56 9 8765 4321</strong></p>
+          <!-- ALUMNA: reemplaza el número por tu WhatsApp real -->
+          <a class="btn" style="width:100%" href="https://wa.me/56987654321" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp ↗</a>
+        </div>
+
+        <div class="panel">
+          <span class="etiqueta">Parámetros de servicio</span>
+          <ul class="params">
+            <li>• Disponibilidad: <strong>Q2 / Q3 2024</strong></li>
+            <li>• Respuesta garantizada en menos de 24h hábiles</li>
+            <li>• Máximo 2 proyectos completos al mes</li>
+            <li>• Correo directo: <a href="mailto:hola@camilaalarcon.design"><strong>hola@camilaalarcon.design</strong></a></li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>¿Prefieres una reunión virtual diagnóstica?</h3>
+          <p>Sesiones de 20 minutos vía Google Meet para revisar requerimientos de diseño en directo.</p>
+          <a class="btn btn-sec" style="width:100%" href="mailto:hola@camilaalarcon.design?subject=Agendar%20videollamada">Agendar videollamada</a>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>¿Cómo es el proceso de pago?</summary>
+            <p>Trabajamos con 50% de anticipo al iniciar el diagnóstico y 50% contra entrega de archivos maestros.</p>
+          </details>
+          <details>
+            <summary>¿Qué incluye el manual de marca?</summary>
+            <p>Versiones de logotipo, paleta HEX/CMYK/Pantone, jerarquías tipográficas, retículas y mockups editables.</p>
+          </details>
+        </div>
+      </div>
+
+      <!-- ALUMNA: reemplaza TU_CODIGO por el código que te da formspree.io -->
+      <form class="mila-form" action="https://formspree.io/f/TU_CODIGO" method="POST">
+        <div>
+          <span class="etiqueta">Brief rápido de proyecto</span>
+          <h3 style="font-family:var(--serif);font-size:1.75rem;margin-top:4px">Solicita tu presupuesto</h3>
+        </div>
+
+        <div class="form-2">
+          <div class="campo">
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej. Sofía Oyarzún" autocomplete="name" required>
+          </div>
+          <div class="campo">
+            <label for="correo">Correo electrónico *</label>
+            <input type="email" id="correo" name="email" placeholder="tu@correo.com" autocomplete="email" required>
+          </div>
+        </div>
+
+        <div class="form-2">
+          <div class="campo">
+            <label for="servicio">Servicio principal *</label>
+            <select id="servicio" name="servicio" required>
+              <option value="Identidad Visual (Desde $1,500)">Identidad Visual (Desde $1,500)</option>
+              <option value="Rediseño (Desde $1,100)">Rediseño (Desde $1,100)</option>
+              <option value="Packaging (Desde $950)">Packaging (Desde $950)</option>
+              <option value="Soporte Agencias (Por sprint)">Agencias (Por sprint)</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="telefono">WhatsApp / Teléfono (opcional)</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="+52 ...">
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="mensaje">Cuéntame sobre tu marca y objetivos *</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Describe tu proyecto, público, referencias visuales y fecha estimada..." required></textarea>
+        </div>
+
+        <button class="btn" type="submit">Cotizar ahora →</button>
+        <p style="text-align:center;font-size:.8125rem;color:var(--gris)">Privacidad garantizada · Cupos Q2/Q3 limitados</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <strong style="font-family:var(--serif);font-size:2rem;display:block;margin-bottom:8px">mila.</strong>
+        <p style="color:var(--gris);margin-bottom:10px">Identidad visual con intención, carácter y estrategia.</p>
+        <p style="font-size:.875rem;color:var(--gris)">Basada en Santiago, Chile — Trabajo global</p>
+      </div>
+      <div>
+        <span class="etiqueta" style="margin-bottom:10px">Navegación</span>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#portafolio">Portafolio &amp; Casos</a></li>
+          <li><a href="#servicios">Servicios &amp; Tarifas</a></li>
+          <li><a href="#contacto">Contacto &amp; Brief</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="etiqueta" style="margin-bottom:10px">Contacto &amp; Redes</span>
+        <!-- ALUMNA: cambia los "#" por tus enlaces reales -->
+        <ul>
+          <li><a href="mailto:hola@camilaalarcon.design">hola@camilaalarcon.design</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Behance</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2024 Camila Alarcón Estudio. Todos los derechos reservados.</span>
+      <span>Diseño Editorial &amp; Branding • Santiago • Mundo</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.filtro-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filtro-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    btn.setAttribute('aria-pressed', 'true');
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('#grid-portafolio .card').forEach(card => {
+      card.style.display = (cat === 'todos' || card.dataset.cat === cat) ? 'flex' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>
